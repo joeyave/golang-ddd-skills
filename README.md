@@ -20,10 +20,10 @@ They are mainly about:
 | Skill | Role | Use when |
 | --- | --- | --- |
 | `go-domain-playbook` | Router skill | You want one entry point that chooses the right domain-oriented workflow for the task. |
-| `go-service-architecture` | Architecture and boundaries | You need clearer ports/app/domain/adapters separation, better dependency direction, or model boundaries. |
+| `go-domain-architecture` | Architecture and boundaries | You need clearer ports/app/domain/adapters separation, better dependency direction, or model boundaries. |
 | `go-domain-refactor` | Domain-first refactoring | Business rules are hiding in handlers, repositories, or mutable structs. |
-| `go-pragmatic-cqrs` | Pragmatic CQRS | Read and write concerns are mixed and application services are getting too wide. |
-| `go-service-delivery` | Infra, testing, delivery | CI, Terraform, auth, and test strategy need to reinforce the architecture instead of fighting it. |
+| `go-domain-cqrs` | Pragmatic CQRS | Read and write concerns are mixed and application services are getting too wide. |
+| `go-domain-infrastructure` | Infra, testing, delivery | CI, Terraform, auth, and test strategy need to reinforce the architecture instead of fighting it. |
 
 If you know the book already, the style will probably feel familiar.
 
@@ -41,10 +41,10 @@ These skills work better as one pack:
 go-domain-playbook-skills/
 ├── skills/
 │   ├── go-domain-playbook/
-│   ├── go-service-architecture/
+│   ├── go-domain-architecture/
 │   ├── go-domain-refactor/
-│   ├── go-pragmatic-cqrs/
-│   └── go-service-delivery/
+│   ├── go-domain-cqrs/
+│   └── go-domain-infrastructure/
 ├── .claude-plugin/
 ├── .cursor-plugin/
 ├── .github/workflows/

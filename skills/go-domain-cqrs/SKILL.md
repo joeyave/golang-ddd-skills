@@ -1,5 +1,5 @@
 ---
-name: go-pragmatic-cqrs
+name: go-domain-cqrs
 description: "Structure Go application logic with pragmatic CQRS. Use when command and query concerns are mixed, handlers are hard to test, one application service is becoming wide, or a Go service needs business-oriented command and query naming, separate handlers, thin ports, narrow consumer-owned interfaces, and guidance on when CQRS is or is not worth the cost."
 user-invocable: true
 license: MIT

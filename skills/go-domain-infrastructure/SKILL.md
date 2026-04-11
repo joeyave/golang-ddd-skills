@@ -1,5 +1,5 @@
 ---
-name: go-service-delivery
+name: go-domain-infrastructure
 description: "Support Go services by keeping infrastructure, security boundaries, and automated tests aligned with the application architecture. Use when working on Terraform, Cloud Run, Cloud Build or CI, docker-compose environments, integration or component test setup, repository authorization boundaries, service-to-service authentication, or secure internal operations."
 user-invocable: true
 license: MIT

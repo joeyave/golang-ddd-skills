@@ -1,7 +1,7 @@
 {
   "name": "go-domain-playbook-skills",
   "description": "AI agent skills for Go service architecture, domain refactoring, pragmatic CQRS, and delivery",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "author": {
     "name": "joeyave"
   },

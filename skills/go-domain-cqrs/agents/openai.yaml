@@ -1,0 +1,4 @@
+interface:
+  display_name: "Go Pragmatic CQRS"
+  short_description: "Commands, queries, and thin Go application layers"
+  default_prompt: "Use $go-domain-cqrs to structure Go commands, queries, ports, and handlers with clear write/read boundaries and thin orchestration."
