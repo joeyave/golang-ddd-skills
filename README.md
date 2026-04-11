@@ -1,4 +1,4 @@
-# Go Domain Playbook Skills
+# Golang DDD Skills
 
 These are AI coding agent skills for Go services.
 
@@ -19,11 +19,11 @@ They are mainly about:
 
 | Skill | Role | Use when |
 | --- | --- | --- |
-| `go-domain-playbook` | Router skill | You want one entry point that chooses the right domain-oriented workflow for the task. |
-| `go-domain-architecture` | Architecture and boundaries | You need clearer ports/app/domain/adapters separation, better dependency direction, or model boundaries. |
-| `go-domain-refactor` | Domain-first refactoring | Business rules are hiding in handlers, repositories, or mutable structs. |
-| `go-domain-cqrs` | Pragmatic CQRS | Read and write concerns are mixed and application services are getting too wide. |
-| `go-domain-infrastructure` | Infra, testing, delivery | CI, Terraform, auth, and test strategy need to reinforce the architecture instead of fighting it. |
+| `golang-ddd` | Router skill | You want one entry point that chooses the right DDD-oriented workflow for the task. |
+| `golang-ddd-architecture` | Architecture and boundaries | You need clearer ports/app/domain/adapters separation, better dependency direction, or model boundaries. |
+| `golang-ddd-refactor` | Domain-first refactoring | Business rules are hiding in handlers, repositories, or mutable structs. |
+| `golang-ddd-cqrs` | Pragmatic CQRS | Read and write concerns are mixed and application services are getting too wide. |
+| `golang-ddd-infrastructure` | Infra, testing, delivery | CI, Terraform, auth, and test strategy need to reinforce the architecture instead of fighting it. |
 
 If you know the book already, the style will probably feel familiar.
 
@@ -31,20 +31,20 @@ If you know the book already, the style will probably feel familiar.
 
 These skills work better as one pack:
 
-- `go-domain-playbook` routes tasks to the right specialization.
+- `golang-ddd` routes tasks to the right specialization.
 - The companion skills use the same vocabulary for layers, invariants, handlers, repositories, and composition roots.
 - You can install just one or two, but keeping them on the same version is simpler.
 
 ## Repository layout
 
 ```text
-go-domain-playbook-skills/
+golang-ddd-skills/
 ├── skills/
-│   ├── go-domain-playbook/
-│   ├── go-domain-architecture/
-│   ├── go-domain-refactor/
-│   ├── go-domain-cqrs/
-│   └── go-domain-infrastructure/
+│   ├── golang-ddd/
+│   ├── golang-ddd-architecture/
+│   ├── golang-ddd-refactor/
+│   ├── golang-ddd-cqrs/
+│   └── golang-ddd-infrastructure/
 ├── .claude-plugin/
 ├── .cursor-plugin/
 ├── .github/workflows/
@@ -74,13 +74,13 @@ This repo is laid out so the same `skills/` directory can be used by several too
 If your tool supports the Agent Skills ecosystem, install directly from GitHub:
 
 ```bash
-npx skills add https://github.com/joeyave/go-domain-playbook-skills --all
+npx skills add https://github.com/joeyave/golang-ddd-skills --all
 ```
 
 To install just one skill:
 
 ```bash
-npx skills add https://github.com/joeyave/go-domain-playbook-skills --skill go-domain-playbook
+npx skills add https://github.com/joeyave/golang-ddd-skills --skill golang-ddd
 ```
 
 ### Codex / OpenAI Codex CLI
@@ -88,7 +88,7 @@ npx skills add https://github.com/joeyave/go-domain-playbook-skills --skill go-d
 Clone the repository into a discovered skills directory:
 
 ```bash
-git clone https://github.com/joeyave/go-domain-playbook-skills.git ~/.agents/skills/go-domain-playbook-skills
+git clone https://github.com/joeyave/golang-ddd-skills.git ~/.agents/skills/golang-ddd-skills
 ```
 
 Codex discovers skills from `~/.agents/skills/` and workspace-local `.agents/skills/`.
@@ -98,7 +98,7 @@ Codex discovers skills from `~/.agents/skills/` and workspace-local `.agents/ski
 Clone into a shared skills directory:
 
 ```bash
-git clone https://github.com/joeyave/go-domain-playbook-skills.git ~/.agents/skills/go-domain-playbook-skills
+git clone https://github.com/joeyave/golang-ddd-skills.git ~/.agents/skills/golang-ddd-skills
 ```
 
 ### Gemini CLI
@@ -106,7 +106,7 @@ git clone https://github.com/joeyave/go-domain-playbook-skills.git ~/.agents/ski
 This repository includes `gemini-extension.json`, so it can be installed as an extension:
 
 ```bash
-gemini extensions install https://github.com/joeyave/go-domain-playbook-skills
+gemini extensions install https://github.com/joeyave/golang-ddd-skills
 ```
 
 ### Cursor
@@ -114,7 +114,7 @@ gemini extensions install https://github.com/joeyave/go-domain-playbook-skills
 This repository includes `.cursor-plugin/plugin.json`. Clone it into a Cursor-discovered skills path:
 
 ```bash
-git clone https://github.com/joeyave/go-domain-playbook-skills.git ~/.cursor/skills/go-domain-playbook-skills
+git clone https://github.com/joeyave/golang-ddd-skills.git ~/.cursor/skills/golang-ddd-skills
 ```
 
 ### Claude Code
@@ -141,39 +141,7 @@ The canonical version lives in [`VERSION`](./VERSION).
 
 For reproducible installs, prefer Git tags such as `v0.2.0` after publishing. Clone-based installs can pin a release with `git checkout v0.2.0`.
 
-## Release workflow
-
-1. Update the skill content.
-2. Bump `VERSION`.
-3. Run `./scripts/sync-version.sh`.
-4. Run `./scripts/validate-pack.sh`.
-5. Update `CHANGELOG.md`.
-6. Commit the release and create a git tag such as `v0.2.0`.
-7. Push the branch and tags to GitHub.
-8. Create a GitHub Release if you want a release page for that tag.
-
-## GitHub publishing
-
-Create the remote repository directly from the local checkout:
-
-```bash
-gh repo create joeyave/go-domain-playbook-skills --public --source=. --remote=origin --push
-```
-
-If you prefer to create the repository in the GitHub UI first:
-
-```bash
-git remote add origin git@github.com:joeyave/go-domain-playbook-skills.git
-git push -u origin main
-git push origin v0.1.0
-```
-
-## Publishing checklist
-
-1. Push this directory as the repository root.
-2. Enable GitHub Actions so the validation workflow runs on pushes and pull requests.
-3. Publish the first tag, for example `v0.2.0`.
-4. Verify one install path end to end, ideally `npx skills add` or `gemini extensions install`.
+Maintainer release steps live in [MAINTAINING.md](./MAINTAINING.md).
 
 ## Acknowledgements
 

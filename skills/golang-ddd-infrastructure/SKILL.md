@@ -1,15 +1,15 @@
 ---
-name: go-domain-infrastructure
+name: golang-ddd-infrastructure
 description: "Support Go services by keeping infrastructure, security boundaries, and automated tests aligned with the application architecture. Use when working on Terraform, Cloud Run, Cloud Build or CI, docker-compose environments, integration or component test setup, repository authorization boundaries, service-to-service authentication, or secure internal operations."
 user-invocable: true
 license: MIT
 compatibility: Designed for Codex, Claude Code, Gemini CLI, Cursor, OpenCode, and similar AI coding agents working with Go services.
 metadata:
   author: joeyave
-  version: "0.2.0"
+  version: "0.3.0"
 ---
 
-# Go Service Delivery
+# Golang DDD Infrastructure
 
 Use this skill when infrastructure or delivery work must reinforce the service architecture instead of leaking into the domain model or weakening safety guarantees.
 

@@ -1,15 +1,15 @@
 ---
-name: go-domain-cqrs
+name: golang-ddd-cqrs
 description: "Structure Go application logic with pragmatic CQRS. Use when command and query concerns are mixed, handlers are hard to test, one application service is becoming wide, or a Go service needs business-oriented command and query naming, separate handlers, thin ports, narrow consumer-owned interfaces, and guidance on when CQRS is or is not worth the cost."
 user-invocable: true
 license: MIT
 compatibility: Designed for Codex, Claude Code, Gemini CLI, Cursor, OpenCode, and similar AI coding agents working with Go services.
 metadata:
   author: joeyave
-  version: "0.2.0"
+  version: "0.3.0"
 ---
 
-# Go Pragmatic CQRS
+# Golang DDD CQRS
 
 Use this skill to split application logic into clear commands and queries without turning Go code into ceremony-heavy enterprise scaffolding.
 

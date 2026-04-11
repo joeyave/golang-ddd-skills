@@ -1,15 +1,15 @@
 ---
-name: go-domain-architecture
-description: "Design and refactor Go service architecture for domain-oriented systems. Use when a Go codebase needs explicit ports/app/domain/adapters boundaries, dependency rules, interface placement, composition-root dependency injection, separate transport and database models, or help deciding whether DDD, Clean Architecture, or CQRS are justified."
+name: golang-ddd-architecture
+description: "Design and refactor Go service architecture for DDD-style systems. Use when a Go codebase needs explicit ports/app/domain/adapters boundaries, dependency rules, interface placement, composition-root dependency injection, separate transport and database models, or help deciding whether DDD, Clean Architecture, or CQRS are justified."
 user-invocable: true
 license: MIT
 compatibility: Designed for Codex, Claude Code, Gemini CLI, Cursor, OpenCode, and similar AI coding agents working with Go services.
 metadata:
   author: joeyave
-  version: "0.2.0"
+  version: "0.3.0"
 ---
 
-# Go Service Architecture
+# Golang DDD Architecture
 
 Use this skill to shape a Go service so it stays easy to change, test, and reason about as business logic grows.
 

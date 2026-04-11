@@ -1,15 +1,15 @@
 ---
-name: go-domain-refactor
+name: golang-ddd-refactor
 description: "Refactor existing Go code toward a behavior-first, invariant-protecting domain model. Use when business rules live in handlers or repositories, shared structs couple DB and API models, entities expose setters or mutable public fields, or a service needs domain methods, constructors, private state, repository update closures, and focused domain tests."
 user-invocable: true
 license: MIT
 compatibility: Designed for Codex, Claude Code, Gemini CLI, Cursor, OpenCode, and similar AI coding agents working with Go services.
 metadata:
   author: joeyave
-  version: "0.2.0"
+  version: "0.3.0"
 ---
 
-# Go Domain Refactor
+# Golang DDD Refactor
 
 Use this skill when the code already works but is becoming hard to trust, test, or extend because the business rules are scattered across transport and persistence code.
 

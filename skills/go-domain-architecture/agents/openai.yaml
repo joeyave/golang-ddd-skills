@@ -1,4 +1,0 @@
-interface:
-  display_name: "Go Service Architecture"
-  short_description: "Design boundaries for a maintainable Go service"
-  default_prompt: "Use $go-domain-architecture to design or review this Go service architecture with clear boundaries and dependency direction."
