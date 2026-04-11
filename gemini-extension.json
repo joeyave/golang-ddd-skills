@@ -1,0 +1,5 @@
+{
+  "name": "go-domain-playbook-skills",
+  "version": "0.1.0",
+  "description": "AI agent skills for Go service architecture, domain refactoring, pragmatic CQRS, and delivery"
+}

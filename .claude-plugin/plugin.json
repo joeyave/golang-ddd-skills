@@ -1,0 +1,22 @@
+{
+  "name": "go-domain-playbook-skills",
+  "description": "AI agent skills for Go service architecture, domain refactoring, pragmatic CQRS, and delivery",
+  "version": "0.1.0",
+  "author": {
+    "name": "joeyave"
+  },
+  "homepage": "https://github.com/joeyave/go-domain-playbook-skills",
+  "repository": "https://github.com/joeyave/go-domain-playbook-skills",
+  "license": "MIT",
+  "keywords": [
+    "claude-code",
+    "plugin",
+    "go",
+    "golang",
+    "ddd",
+    "cqrs",
+    "architecture",
+    "ai-agent",
+    "skills"
+  ]
+}

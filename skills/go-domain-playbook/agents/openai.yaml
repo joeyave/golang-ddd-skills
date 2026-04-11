@@ -1,0 +1,4 @@
+interface:
+  display_name: "Go Domain Playbook"
+  short_description: "Route Go tasks to the right domain-oriented skill"
+  default_prompt: "Use $go-domain-playbook to choose the right architecture, refactor, CQRS, or delivery workflow for this task."
