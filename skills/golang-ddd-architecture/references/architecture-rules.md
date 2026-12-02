@@ -23,6 +23,37 @@
 - Duplicate data shapes if it removes coupling between layers.
 - Prefer mapping code over one shared struct with many tags and special-case mutations.
 
+## Value Boundaries
+
+Separate structs are not enough: values leak too. A domain with no tags and no transport imports can still own the wire format through its enum values and through codes copied from external systems.
+
+- Domain enum values are internal. Do not let `type Kind string` constants double as API strings: `Kind: string(op.Kind)` in a port makes every domain rename a silent contract change.
+- Translate enums in both directions at the boundary: an explicit `switch` or map in `ports` for clients, in `adapters` for external systems. Unknown values are errors, not empty strings.
+- Parse inbound strings in the port. `ParseX(s)` that only casts the client string to a domain type moves the client contract into the domain.
+- Adapters translate external schemas into domain concepts. Response tag names, status codes like `"A"`, numeric attribute or template IDs, and external date layouts stay in the adapter; the domain receives named fields, `bool`s, typed values, and `time.Time`.
+- Domain field names follow the business, not the JSON or XML: `Principal`, `Interest`, `Balance` in the domain, `rest`, `percent`, `summ` only in port or adapter tags.
+- Cover each translation table with a test that iterates every domain value, so a new enum value cannot ship unmapped.
+
+```go
+// domain
+type Kind int
+
+const (
+	KindCreditPay Kind = iota + 1
+	KindDeposit
+)
+
+// ports
+var kindWire = map[domain.Kind]string{
+	domain.KindCreditPay: "credit_pay",
+	domain.KindDeposit:   "deposit",
+}
+```
+
+Check: does renaming a domain constant or field change a JSON response or a request to an external service? If yes, the boundary leaks.
+
+Keep it proportional: business codes that the business itself speaks (product or technology codes used in requirements) can live in the domain. Protocol details of a particular API cannot.
+
 ## Package Layouts That Fit This Style
 
 Small service:
@@ -53,6 +84,7 @@ internal/trainings/
 - One `service` type with many unrelated methods and a wide dependency interface.
 - Reusing the same struct for Firestore, JSON responses, and domain behavior.
 - Domain packages importing protobuf, SQL drivers, Firestore clients, or HTTP clients.
+- Domain string constants returned to clients as-is, or domain constants that spell an external API's tag names, status codes, or attribute IDs.
 - Moving everything into one package just to avoid import cycles.
 - Treating microservices as the fix for bad boundaries inside a service.
 

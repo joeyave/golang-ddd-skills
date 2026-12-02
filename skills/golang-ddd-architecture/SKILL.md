@@ -6,7 +6,7 @@ license: MIT
 compatibility: Designed for Codex, Claude Code, Gemini CLI, Cursor, OpenCode, and similar AI coding agents working with Go services.
 metadata:
   author: joeyave
-  version: "0.3.0"
+  version: "0.4.0"
 ---
 
 # Golang DDD Architecture
@@ -45,6 +45,7 @@ Use this skill to shape a Go service so it stays easy to change, test, and reaso
 5. Separate models that change for different reasons.
 - Do not reuse one struct for DB rows, API responses, Pub/Sub payloads, and domain state unless their change cadence is truly the same.
 - Accept data duplication when it removes coupling. DRY is usually more valuable for behavior than for data.
+- Translate values, not only structs: domain enums are not API strings, and external codes, tag names, and IDs stay in adapters. See Value Boundaries in [references/architecture-rules.md](references/architecture-rules.md).
 
 6. Keep `main` boring.
 - Use `main` as the composition root.

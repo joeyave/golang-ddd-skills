@@ -6,7 +6,7 @@ license: MIT
 compatibility: Designed for Codex, Claude Code, Gemini CLI, Cursor, OpenCode, and similar AI coding agents working with Go services.
 metadata:
   author: joeyave
-  version: "0.3.0"
+  version: "0.4.0"
 ---
 
 # Golang DDD

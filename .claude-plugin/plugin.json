@@ -1,7 +1,7 @@
 {
   "name": "golang-ddd-skills",
   "description": "AI agent skills for Go service architecture, domain refactoring, pragmatic CQRS, and delivery",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "author": {
     "name": "joeyave"
   },

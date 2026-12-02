@@ -4,7 +4,7 @@
 
 - Prefer business verbs such as `ScheduleTraining`, `CancelTraining`, `ApproveReschedule`, `MoveTraining`.
 - Avoid default CRUD verbs when the business does not speak that way.
-- Use the same business noun across ports, app, and domain unless a boundary demands translation.
+- Use the same business noun across ports, app, and domain unless a boundary demands translation. Sharing the noun does not mean sharing the value: a client contract or an external API always demands translation of enum values and codes (see Value Boundaries in [architecture-rules.md](architecture-rules.md)).
 - Rename vague technical abstractions like `Manager`, `Processor`, `Util`, or `CommonService` into the use case or concept they actually represent.
 
 ## Model Separation Heuristics
@@ -35,4 +35,6 @@ Some duplication is intentional:
 - Can a DB field change without forcing an API change?
 - Can an API response change without forcing a DB migration?
 - Can domain behavior evolve without changing protobuf or JSON types first?
+- Can a domain enum value or field be renamed without changing a JSON response or an external request?
+- Does the domain avoid an external API's tag names, status codes, and attribute IDs?
 - Does the current naming expose business concepts rather than implementation details?

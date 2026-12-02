@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.4.0] - 2026-12-03
+
+### Added
+
+- Added a Value Boundaries section to `golang-ddd-architecture`: domain enum values are not the client contract, ports and adapters translate them explicitly, and external tag names, status codes, attribute IDs, and date layouts stay in adapters.
+- Added matching review checklist questions, anti-patterns, and domain-rule notes in `golang-ddd-architecture` and `golang-ddd-refactor`.
+
 ## [0.3.0] - 2026-04-11
 
 ### Changed
